@@ -362,9 +362,12 @@
               id="direccion" 
               name="direccion" 
               required 
+              oninput="programarComprobacionDistancia()"
+              onblur="comprobarDistanciaSede()"
               placeholder="Ej. C/ Ejemplo 12, 29001 Málaga"
               class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm sm:text-base text-white placeholder-zinc-500 focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_14px_rgba(0,243,255,0.4)] transition-all"
             />
+            <p id="estado-distancia" class="hidden mt-2 text-xs font-semibold text-neonCeleste"></p>
           </div>
 
           <!-- Modalidad de Socio/a -->
@@ -376,6 +379,7 @@
               id="modalidad" 
               name="modalidad" 
               required
+              onchange="verificarRequisitoPadron()"
               class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_14px_rgba(0,243,255,0.4)] transition-all"
             >
               <option value="Socio/a Adolescente (0 € · 14 a 17 años)">Socio/a Adolescente (0 € · 14 a 17 años)</option>
@@ -434,10 +438,101 @@
           </div>
         </div>
 
+        <!-- Documentación Obligatoria Adjunta -->
+        <div class="pt-4 border-t border-zinc-800 space-y-5">
+          <div>
+            <h4 class="text-sm sm:text-base font-black uppercase tracking-wider text-neonCeleste">
+              Documentación Obligatoria Adjunta *
+            </h4>
+            <p id="subtitulo-documentacion" class="text-xs sm:text-sm text-white/70 mt-1">
+              Adjunta los documentos requeridos (formatos admitidos: PDF, JPG o PNG). Se enviarán directamente junto con tu solicitud a <span class="text-white font-semibold">secretaria@sfsm.es</span>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- 1. Fotocopia del DNI/NIF/NIE -->
+            <div class="bg-zinc-950/90 rounded-xl p-4 border border-zinc-800 hover:border-neonCeleste/60 transition-colors">
+              <label for="docDni" class="block text-xs font-extrabold uppercase tracking-wider text-neonCeleste mb-2">
+                1. Fotocopia del DNI / NIF / NIE *
+              </label>
+              <input 
+                type="file" 
+                id="docDni" 
+                name="docDni" 
+                required 
+                accept=".pdf,.jpg,.jpeg,.png,image/*,application/pdf"
+                class="block w-full text-xs sm:text-sm text-white/85 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-neonCeleste/70 file:bg-grisOscuro file:text-neonCeleste file:font-bold file:text-xs file:uppercase file:tracking-wider hover:file:bg-neonCeleste/15 cursor-pointer focus:outline-none"
+              />
+            </div>
+
+            <!-- 2. 1 Fotografía tipo carnet -->
+            <div class="bg-zinc-950/90 rounded-xl p-4 border border-zinc-800 hover:border-neonCeleste/60 transition-colors">
+              <label for="docCarnet" class="block text-xs font-extrabold uppercase tracking-wider text-neonCeleste mb-2">
+                2. 1 Fotografía tipo carnet *
+              </label>
+              <input 
+                type="file" 
+                id="docCarnet" 
+                name="docCarnet" 
+                required 
+                accept=".jpg,.jpeg,.png,image/*"
+                class="block w-full text-xs sm:text-sm text-white/85 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-neonCeleste/70 file:bg-grisOscuro file:text-neonCeleste file:font-bold file:text-xs file:uppercase file:tracking-wider hover:file:bg-neonCeleste/15 cursor-pointer focus:outline-none"
+              />
+            </div>
+
+            <!-- 3. 1 Fotocopia del certificado acreditativo del grado de discapacidad >= 33% -->
+            <div class="bg-zinc-950/90 rounded-xl p-4 border border-zinc-800 hover:border-neonCeleste/60 transition-colors">
+              <label for="docDiscapacidad" class="block text-xs font-extrabold uppercase tracking-wider text-neonCeleste mb-2">
+                3. 1 Fotocopia del certificado acreditativo del grado de discapacidad igual o superior al 33% *
+              </label>
+              <input 
+                type="file" 
+                id="docDiscapacidad" 
+                name="docDiscapacidad" 
+                required 
+                accept=".pdf,.jpg,.jpeg,.png,image/*,application/pdf"
+                class="block w-full text-xs sm:text-sm text-white/85 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-neonCeleste/70 file:bg-grisOscuro file:text-neonCeleste file:font-bold file:text-xs file:uppercase file:tracking-wider hover:file:bg-neonCeleste/15 cursor-pointer focus:outline-none"
+              />
+            </div>
+
+            <!-- 4. 1 Fotocopia de la cuenta bancaria donde se domiciliarán las cuotas mensuales o anuales -->
+            <div class="bg-zinc-950/90 rounded-xl p-4 border border-zinc-800 hover:border-neonCeleste/60 transition-colors">
+              <label for="docCuentaBancaria" class="block text-xs font-extrabold uppercase tracking-wider text-neonCeleste mb-2">
+                4. 1 Fotocopia de la cuenta bancaria donde se domiciliarán las cuotas mensuales o anuales *
+              </label>
+              <input 
+                type="file" 
+                id="docCuentaBancaria" 
+                name="docCuentaBancaria" 
+                required 
+                accept=".pdf,.jpg,.jpeg,.png,image/*,application/pdf"
+                class="block w-full text-xs sm:text-sm text-white/85 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-neonCeleste/70 file:bg-grisOscuro file:text-neonCeleste file:font-bold file:text-xs file:uppercase file:tracking-wider hover:file:bg-neonCeleste/15 cursor-pointer focus:outline-none"
+              />
+            </div>
+
+            <!-- 5. 1 Fotocopia del certificado de Padrón Municipal (Visible si distancia > 25 km de Calle Lagunillas, nº 59 29012 Málaga) -->
+            <div id="bloque-padron" class="hidden sm:col-span-2 bg-zinc-950/95 rounded-xl p-4 border-2 border-neonCeleste/75 shadow-[0_0_18px_rgba(0,243,255,0.25)] transition-all">
+              <label for="docPadron" class="block text-xs font-extrabold uppercase tracking-wider text-neonCeleste mb-1.5">
+                5. 1 Fotocopia del certificado de Padrón Municipal *
+              </label>
+              <p class="text-xs text-white/75 mb-3">
+                Requerido al residir a más de 25 km de nuestra sede (Calle Lagunillas, nº 59, 29012 Málaga).
+              </p>
+              <input 
+                type="file" 
+                id="docPadron" 
+                name="docPadron" 
+                accept=".pdf,.jpg,.jpeg,.png,image/*,application/pdf"
+                class="block w-full text-xs sm:text-sm text-white/85 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-neonCeleste/70 file:bg-grisOscuro file:text-neonCeleste file:font-bold file:text-xs file:uppercase file:tracking-wider hover:file:bg-neonCeleste/15 cursor-pointer focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
         <!-- Botón de envío -->
         <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p class="text-xs text-white/65">
-            * Campos obligatorios. Al enviar se remitirá automáticamente a <span class="text-neonCeleste font-bold">sfsm@sfsm.es</span>.
+            * Campos obligatorios. Al enviar se remitirá automáticamente a <span class="text-neonCeleste font-bold">secretaria@sfsm.es</span>.
           </p>
           <button 
             id="btn-enviar-alta"
@@ -455,7 +550,7 @@
         <div class="flex items-start justify-between gap-4">
           <div>
             <span id="badge-estado-correo" class="inline-block px-3 py-1 rounded-full bg-neonCeleste/15 border border-neonCeleste text-neonCeleste text-xs font-extrabold uppercase tracking-wider mb-2">
-              Enviando solicitud a sfsm@sfsm.es...
+              Enviando solicitud a secretaria@sfsm.es...
             </span>
             <h3 class="text-xl sm:text-2xl font-black text-white">
               Resumen de Alta de Socio/a — SFSM
@@ -503,11 +598,117 @@
 
   </main>
 
-  <!-- Script de gestión de Alta Socio, envío automático a sfsm@sfsm.es y navegación -->
+  <!-- Script de gestión de Alta Socio, envío automático a secretaria@sfsm.es y navegación -->
   <script>
-    const CORREO_DESTINO_SFSM = 'sfsm@sfsm.es';
+    const CORREO_DESTINO_SFSM = 'secretaria@sfsm.es';
+    // Coordenadas de la sede: Calle Lagunillas, nº 59, 29012 Málaga
+    const SEDE_LAT = 36.72638;
+    const SEDE_LON = -4.41686;
+    const DISTANCIA_LIMITE_KM = 25;
+
     let fichaGeneradaActual = '';
     let asuntoCorreoActual = '';
+    let temporizadorDistancia = null;
+    let distanciaDetectadaKm = null;
+
+    /**
+     * Calcula la distancia en kilómetros entre dos coordenadas (fórmula de Haversine)
+     */
+    function calcularDistanciaKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    /**
+     * Programa la comprobación automática tras escribir la dirección
+     */
+    function programarComprobacionDistancia() {
+      clearTimeout(temporizadorDistancia);
+      temporizadorDistancia = setTimeout(() => {
+        comprobarDistanciaSede();
+      }, 900);
+    }
+
+    /**
+     * Geocodifica la dirección escrita y comprueba si está a más de 25 km de Calle Lagunillas, nº 59, 29012 Málaga
+     */
+    async function comprobarDistanciaSede() {
+      const inputDir = document.getElementById('direccion');
+      const estadoDist = document.getElementById('estado-distancia');
+      if (!inputDir) return;
+
+      const textoDireccion = inputDir.value.trim();
+      if (textoDireccion.length < 5) {
+        distanciaDetectadaKm = null;
+        if (estadoDist) estadoDist.classList.add('hidden');
+        verificarRequisitoPadron();
+        return;
+      }
+
+      if (estadoDist) {
+        estadoDist.textContent = 'Comprobando distancia respecto a Calle Lagunillas, nº 59 (29012 Málaga)...';
+        estadoDist.classList.remove('hidden');
+      }
+
+      try {
+        const consulta = encodeURIComponent(`${textoDireccion}, España`);
+        const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${consulta}`, {
+          headers: { 'Accept-Language': 'es' }
+        });
+        const datos = await resp.json();
+
+        if (Array.isArray(datos) && datos.length > 0) {
+          const latUsuario = parseFloat(datos[0].lat);
+          const lonUsuario = parseFloat(datos[0].lon);
+          const km = calcularDistanciaKm(SEDE_LAT, SEDE_LON, latUsuario, lonUsuario);
+          distanciaDetectadaKm = Math.round(km * 10) / 10;
+
+          if (estadoDist) {
+            if (distanciaDetectadaKm > DISTANCIA_LIMITE_KM) {
+              estadoDist.textContent = `Distancia aproximada desde Calle Lagunillas, nº 59: ${distanciaDetectadaKm} km (superior a 25 km · Se requiere Certificado de Padrón Municipal).`;
+            } else {
+              estadoDist.textContent = `Distancia aproximada desde Calle Lagunillas, nº 59: ${distanciaDetectadaKm} km.`;
+            }
+            estadoDist.classList.remove('hidden');
+          }
+        } else {
+          distanciaDetectadaKm = null;
+          if (estadoDist) estadoDist.classList.add('hidden');
+        }
+      } catch (e) {
+        distanciaDetectadaKm = null;
+        if (estadoDist) estadoDist.classList.add('hidden');
+      }
+
+      verificarRequisitoPadron();
+    }
+
+    /**
+     * Muestra u oculta el adjunto obligatorio de Padrón Municipal si la distancia > 25 km o modalidad Forastero
+     */
+    function verificarRequisitoPadron() {
+      const bloquePadron = document.getElementById('bloque-padron');
+      const inputPadron = document.getElementById('docPadron');
+      const modalidad = document.getElementById('modalidad')?.value || '';
+      if (!bloquePadron || !inputPadron) return;
+
+      const supera25Km = (distanciaDetectadaKm !== null && distanciaDetectadaKm > DISTANCIA_LIMITE_KM) || modalidad.includes('Forastero');
+
+      if (supera25Km) {
+        bloquePadron.classList.remove('hidden');
+        inputPadron.required = true;
+      } else {
+        bloquePadron.classList.add('hidden');
+        inputPadron.required = false;
+      }
+    }
 
     /**
      * Procesa el formulario de alta de socio y envía automáticamente los datos por correo a sfsm@sfsm.es
@@ -532,7 +733,26 @@
       const observaciones = document.getElementById('observaciones').value.trim() || 'Ninguna';
       const fechaHoy = new Date().toLocaleDateString('es-ES');
 
+      const archivoDni = document.getElementById('docDni').files[0];
+      const archivoCarnet = document.getElementById('docCarnet').files[0];
+      const archivoDiscapacidad = document.getElementById('docDiscapacidad').files[0];
+      const archivoCuenta = document.getElementById('docCuentaBancaria').files[0];
+      const bloquePadronVisible = !document.getElementById('bloque-padron').classList.contains('hidden');
+      const archivoPadron = document.getElementById('docPadron').files[0];
+
       asuntoCorreoActual = `Nueva Solicitud de Alta de Socio/a SFSM - ${nombre} (${dni})`;
+
+      const lineasDocumentos = [
+        'DOCUMENTACIÓN ADJUNTA:',
+        `1. Fotocopia del DNI/NIF/NIE: ${archivoDni ? archivoDni.name : 'No adjuntado'}`,
+        `2. Fotografía tipo carnet: ${archivoCarnet ? archivoCarnet.name : 'No adjuntado'}`,
+        `3. Certificado grado discapacidad (>=33%): ${archivoDiscapacidad ? archivoDiscapacidad.name : 'No adjuntado'}`,
+        `4. Fotocopia cuenta bancaria (domiciliación): ${archivoCuenta ? archivoCuenta.name : 'No adjuntado'}`
+      ];
+
+      if (bloquePadronVisible || archivoPadron) {
+        lineasDocumentos.push(`5. Fotocopia del certificado de Padrón Municipal (>25 km sede): ${archivoPadron ? archivoPadron.name : 'No adjuntado'}`);
+      }
 
       fichaGeneradaActual = [
         'SOCIEDAD FEDERADA DE PERSONAS SORDAS DE MÁLAGA (SFSM)',
@@ -544,11 +764,13 @@
         `Fecha de Nacimiento: ${fechaNacimiento}`,
         `Teléfono / WhatsApp: ${telefono}`,
         `Correo Electrónico: ${email}`,
-        `Dirección Postal: ${direccion}`,
+        `Dirección Postal: ${direccion}${distanciaDetectadaKm !== null ? ` (Aprox. ${distanciaDetectadaKm} km de Calle Lagunillas, nº 59)` : ''}`,
         `Modalidad de Socio/a: ${modalidad}`,
         `Tipo de Matrícula / Trámite: ${tipoMatricula}`,
         `Preferencia de Comunicación: ${comunicacion}`,
         `Observaciones: ${observaciones}`,
+        '----------------------------------------------------',
+        ...lineasDocumentos,
         '===================================================='
       ].join('\n');
 
@@ -562,59 +784,68 @@
 
       if (btnEnviar && textoBtnEnviar) {
         btnEnviar.disabled = true;
-        textoBtnEnviar.textContent = 'Enviando a sfsm@sfsm.es...';
+        textoBtnEnviar.textContent = 'Enviando a secretaria@sfsm.es...';
       }
       if (badgeEstado) {
-        badgeEstado.textContent = 'Enviando solicitud automáticamente a sfsm@sfsm.es...';
+        badgeEstado.textContent = 'Enviando solicitud y documentos adjuntos a secretaria@sfsm.es...';
       }
       if (detalleEstado) {
         detalleEstado.textContent = '';
       }
 
       try {
+        const formData = new FormData();
+        formData.append('_subject', asuntoCorreoActual);
+        formData.append('_replyto', email);
+        formData.append('_template', 'table');
+        formData.append('_captcha', 'false');
+        formData.append('Fecha de Solicitud', fechaHoy);
+        formData.append('Nombre y Apellidos', nombre);
+        formData.append('DNI / NIE', dni);
+        formData.append('Fecha de Nacimiento', fechaNacimiento);
+        formData.append('Teléfono / WhatsApp', telefono);
+        formData.append('Correo Electrónico', email);
+        formData.append('Dirección Postal', direccion);
+        if (distanciaDetectadaKm !== null) {
+          formData.append('Distancia a Sede (Lagunillas 59)', `${distanciaDetectadaKm} km`);
+        }
+        formData.append('Modalidad de Socio/a', modalidad);
+        formData.append('Tipo de Matrícula / Trámite', tipoMatricula);
+        formData.append('Preferencia de Comunicación', comunicacion);
+        formData.append('Observaciones', observaciones);
+
+        if (archivoDni) formData.append('1_Fotocopia_DNI_NIF_NIE', archivoDni);
+        if (archivoCarnet) formData.append('2_Fotografia_Carnet', archivoCarnet);
+        if (archivoDiscapacidad) formData.append('3_Certificado_Discapacidad_33', archivoDiscapacidad);
+        if (archivoCuenta) formData.append('4_Fotocopia_Cuenta_Bancaria', archivoCuenta);
+        if (archivoPadron) formData.append('5_Certificado_Padron_Municipal', archivoPadron);
+
         const respuesta = await fetch(`https://formsubmit.co/ajax/${CORREO_DESTINO_SFSM}`, {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          body: JSON.stringify({
-            _subject: asuntoCorreoActual,
-            _replyto: email,
-            _template: 'table',
-            _captcha: 'false',
-            'Fecha de Solicitud': fechaHoy,
-            'Nombre y Apellidos': nombre,
-            'DNI / NIE': dni,
-            'Fecha de Nacimiento': fechaNacimiento,
-            'Teléfono / WhatsApp': telefono,
-            'Correo Electrónico': email,
-            'Dirección Postal': direccion,
-            'Modalidad de Socio/a': modalidad,
-            'Tipo de Matrícula / Trámite': tipoMatricula,
-            'Preferencia de Comunicación': comunicacion,
-            'Observaciones': observaciones
-          })
+          body: formData
         });
 
         const resultado = await respuesta.json();
 
         if (respuesta.ok && (resultado.success === 'true' || resultado.success === true)) {
           if (badgeEstado) {
-            badgeEstado.textContent = '✓ Correo enviado automáticamente a sfsm@sfsm.es';
+            badgeEstado.textContent = '✓ Correo y documentos enviados a secretaria@sfsm.es';
           }
           if (detalleEstado) {
-            detalleEstado.textContent = 'La solicitud de alta se ha remitido correctamente al correo oficial de la entidad.';
+            detalleEstado.textContent = 'La solicitud de alta y los documentos adjuntos se han remitido correctamente a secretaria@sfsm.es.';
           }
         } else {
           throw new Error('Activación pendiente o respuesta no confirmada');
         }
       } catch (error) {
         if (badgeEstado) {
-          badgeEstado.textContent = 'Solicitud lista para envío por correo a sfsm@sfsm.es';
+          badgeEstado.textContent = 'Solicitud lista para envío por correo a secretaria@sfsm.es';
         }
         if (detalleEstado) {
-          detalleEstado.textContent = 'Si es el primer envío en el servidor, revisa la bandeja de entrada de sfsm@sfsm.es para activar el formulario o pulsa «Abrir en app de Correo».';
+          detalleEstado.textContent = 'Si es el primer envío en el servidor, revisa la bandeja de entrada de secretaria@sfsm.es para activar el formulario o pulsa «Abrir en app de Correo».';
         }
         abrirCorreoManual();
       } finally {
@@ -632,7 +863,6 @@
       if (!fichaGeneradaActual) return;
       const mailtoUrl = `mailto:${CORREO_DESTINO_SFSM}?subject=${encodeURIComponent(asuntoCorreoActual)}&body=${encodeURIComponent(fichaGeneradaActual)}`;
       window.location.href = mailtoUrl;
-    }
     }
 
     /**
