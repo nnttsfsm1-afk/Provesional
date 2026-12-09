@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuestra Historia (1956 - 1958) - SFSM</title>
+  <title>Conocer Nuestra Asociación - SFSM</title>
   <!-- Carga de fuente Inter desde Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,13 +46,13 @@
     }
   </script>
 </head>
-<body class="bg-black min-h-screen font-sans antialiased flex flex-col justify-center p-6 sm:p-10 text-white">
+<body class="bg-black min-h-screen font-sans antialiased flex flex-col justify-center p-6 sm:p-10">
 
   <!-- Contenedor principal centrado -->
-  <main class="w-full max-w-5xl mx-auto">
+  <main class="w-full max-w-4xl mx-auto">
 
     <!-- =====================================================================
-         ENCABEZADO SUPERIOR: ESCUDO ORIGINAL sfsm.png + NOMBRE ENTIDAD + VOLVER
+         ENCABEZADO SUPERIOR: ESCUDO SFSM (sfsm.png) + NOMBRE ENTIDAD + VOLVER
          ===================================================================== -->
     <header class="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-8 sm:mb-10">
       
@@ -74,9 +74,10 @@
         </div>
       </div>
 
-      <!-- Botón Volver directamente a asociacion.html -->
+      <!-- Botón Volver al Menú Principal -->
       <a 
-        href="asociacion.html"
+        href="index.html"
+        onclick="volverAlInicio(event)"
         class="group self-start sm:self-center shrink-0 inline-flex items-center justify-center gap-2.5 bg-grisOscuro text-white font-extrabold text-sm sm:text-base tracking-wider uppercase px-5 py-3.5 rounded-2xl border-2 border-bordeApagado transition-all duration-300 hover:border-neonCeleste hover:shadow-[0_0_24px_rgba(0,243,255,0.55),inset_0_0_12px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste"
       >
         <span class="transition-transform duration-300 group-hover:-translate-x-1 text-neonCeleste">←</span>
@@ -87,306 +88,207 @@
 
     </header>
 
-    <!-- Contenedor apilado de los dos cuadros principales -->
-    <div class="flex flex-col gap-8 sm:gap-10">
+    <!-- =====================================================================
+         CUADRO 1: CONOCER NUESTRA ASOCIACIÓN (TEXTO + 7 OBJETIVOS + sfsm.png)
+         ===================================================================== -->
+    <section 
+      tabindex="0"
+      aria-label="Información sobre la Sociedad Federada de Personas Sordas de Málaga"
+      class="group w-full bg-grisOscuro rounded-3xl p-8 sm:p-12 md:p-14 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:border-neonCeleste hover:shadow-[0_0_40px_rgba(0,243,255,0.55),inset_0_0_22px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_40px_rgba(0,243,255,0.55),inset_0_0_22px_rgba(0,243,255,0.16)]"
+    >
+      <div class="flex flex-col items-center gap-8 sm:gap-10">
 
-      <!-- =====================================================================
-           CUADRO 1: NUESTRA HISTORIA (1956 - 1958) - TEXTO + FOTOGRAFÍAS HISTÓRICAS
-           ===================================================================== -->
-      <section 
-        tabindex="0"
-        aria-label="Nuestra Historia 1956 - 1958"
-        class="group w-full bg-grisOscuro rounded-3xl p-8 sm:p-12 md:p-14 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:border-neonCeleste hover:shadow-[0_0_40px_rgba(0,243,255,0.55),inset_0_0_22px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_40px_rgba(0,243,255,0.55),inset_0_0_22px_rgba(0,243,255,0.16)]"
-      >
-        <!-- Titular principal con contorno/resplandor neón azul oscuro -->
-        <div class="text-center mb-8 sm:mb-10">
-          <span class="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-neonCeleste/90 mb-2">
-            En este periodo...
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-wider text-white/95 [-webkit-text-stroke:1.4px_#1e293b] [paint-order:stroke_fill] transition-all duration-300 group-hover:text-white group-hover:[-webkit-text-stroke:1.6px_#0a4dff] group-hover:[text-shadow:0_0_12px_rgba(10,77,255,0.95),0_0_26px_rgba(10,77,255,0.85)]">
-            NUESTRA HISTORIA (1956 - 1958)
-          </h2>
+        <!-- Escudo Oficial SFSM original centrado -->
+        <div class="shrink-0 w-32 h-40 sm:w-40 sm:h-48 flex items-center justify-center transition-transform duration-500 group-hover:scale-105 [filter:drop-shadow(0_0_10px_rgba(0,243,255,0.28))] group-hover:[filter:drop-shadow(0_0_18px_rgba(0,243,255,0.65))]">
+          <img 
+            src="sfsm.png" 
+            alt="Escudo SFSM" 
+            class="w-full h-full object-contain select-none"
+          />
         </div>
 
-        <!-- Estructura en dos bloques históricos con texto + galería fotográfica -->
-        <div class="space-y-10 sm:space-y-12">
-
-          <!-- BLOQUE 1: Primer encuentro con el Sr. Marroquín -->
-          <article class="relative pl-5 sm:pl-7 border-l-4 border-neonAzulOscuro transition-colors duration-300 group-hover:border-neonCeleste space-y-6">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black border border-neonAzulOscuro text-neonCeleste font-black text-sm shadow-[0_0_10px_rgba(10,77,255,0.6)] transition-all duration-300 group-hover:border-neonCeleste group-hover:shadow-[0_0_14px_rgba(0,243,255,0.8)]">
-                1
-              </span>
-              <h3 class="text-xl sm:text-2xl font-black uppercase tracking-wide text-white [-webkit-text-stroke:1px_#1e293b] [paint-order:stroke_fill] transition-all duration-300 group-hover:[-webkit-text-stroke:1px_#0a4dff] group-hover:[text-shadow:0_0_10px_rgba(10,77,255,0.85)]">
-                Primer encuentro con el Sr. Marroquín
-              </h3>
-            </div>
-
-            <div class="space-y-4 text-white text-base sm:text-lg font-medium leading-relaxed">
-              <p>
-                En los comienzos, cuando aún no existía una sede en la que las personas sordomudas de la época se encontrasen, este colectivo tenía su punto de encuentro en unos recreativos situados en una bocacalle de la <span class="font-bold border-b-2 border-neonAzulOscuro/70 pb-0.5 transition-colors duration-300 group-hover:border-neonCeleste">Plaza José Antonio Primo de Rivera</span> (actual <span class="font-bold">Plaza de la Constitución</span>).
-              </p>
-              <p>
-                El presidente de la Confederación Nacional de Sordomudos de España, <span class="font-bold border-b-2 border-neonAzulOscuro/70 pb-0.5 transition-colors duration-300 group-hover:border-neonCeleste">Señor D. Juan Luis Marroquín Cabiedas</span>, viajó hasta Málaga con el objetivo de contactar con las personas sordomudas de la ciudad y estudiar la forma de crear una asociación.
-              </p>
-            </div>
-
-            <!-- Galería de fotografías históricas del Bloque 1 -->
-            <div class="pt-3 grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Foto 1: Encuentro en la Plaza de la Constitución -->
-              <figure class="bg-black/80 rounded-2xl p-3.5 border border-neonAzulOscuro/50 transition-all duration-300 group-hover:border-neonCeleste/75 flex flex-col gap-3">
-                <div
-                  onclick="abrirLightbox(this.querySelector('img'))"
-                  onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); abrirLightbox(this.querySelector('img')); }"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Ampliar fotografía Encuentro en la Plaza de la Constitución"
-                  class="relative w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800 cursor-zoom-in flex items-center justify-center"
-                >
-                  <img
-                    src="encuentro-plaza.png"
-                    data-titulo="Encuentro en la Plaza de la Constitución (1956)"
-                    alt="Encuentro en la Plaza de la Constitución"
-                    class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-                <figcaption class="text-xs sm:text-sm font-bold text-white/95 text-center">
-                  Encuentro en la Plaza de la Constitución
-                </figcaption>
-              </figure>
-
-              <!-- Foto 2: Primer encuentro con el Sr. Marroquín -->
-              <figure class="bg-black/80 rounded-2xl p-3.5 border border-neonAzulOscuro/50 transition-all duration-300 group-hover:border-neonCeleste/75 flex flex-col gap-3">
-                <div
-                  onclick="abrirLightbox(this.querySelector('img'))"
-                  onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); abrirLightbox(this.querySelector('img')); }"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Ampliar fotografía Primer encuentro con el Sr. Marroquín"
-                  class="relative w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800 cursor-zoom-in flex items-center justify-center"
-                >
-                  <img
-                    src="encuentro-sr-marroquin.png"
-                    data-titulo="Primer encuentro con el Sr. D. Juan Luis Marroquín Cabiedas"
-                    alt="Primer encuentro con el Sr. Marroquín"
-                    class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-                <figcaption class="text-xs sm:text-sm font-bold text-white/95 text-center">
-                  Primer encuentro con el Sr. Marroquín
-                </figcaption>
-              </figure>
-            </div>
-          </article>
-
-          <!-- Divisor horizontal luminoso entre bloques -->
-          <div class="w-full h-px bg-gradient-to-r from-transparent via-neonAzulOscuro/70 to-transparent transition-all duration-300 group-hover:via-neonCeleste group-hover:shadow-[0_0_12px_rgba(0,243,255,0.75)]"></div>
-
-          <!-- BLOQUE 2: Socios Fundadores -->
-          <article class="relative pl-5 sm:pl-7 border-l-4 border-neonAzulOscuro transition-colors duration-300 group-hover:border-neonCeleste space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black border border-neonAzulOscuro text-neonCeleste font-black text-sm shadow-[0_0_10px_rgba(10,77,255,0.6)] transition-all duration-300 group-hover:border-neonCeleste group-hover:shadow-[0_0_14px_rgba(0,243,255,0.8)]">
-                  2
-                </span>
-                <h3 class="text-xl sm:text-2xl font-black uppercase tracking-wide text-white [-webkit-text-stroke:1px_#1e293b] [paint-order:stroke_fill] transition-all duration-300 group-hover:[-webkit-text-stroke:1px_#0a4dff] group-hover:[text-shadow:0_0_10px_rgba(10,77,255,0.85)]">
-                  Socios Fundadores
-                </h3>
-              </div>
-
-              <!-- Insignia destacada de fecha de fundación -->
-              <span class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/90 border border-neonAzulOscuro text-xs sm:text-sm font-extrabold tracking-wider uppercase text-white shadow-[0_0_12px_rgba(10,77,255,0.45)] transition-all duration-300 group-hover:border-neonCeleste group-hover:shadow-[0_0_16px_rgba(0,243,255,0.65)]">
-                <span class="w-2 h-2 rounded-full bg-neonCeleste shadow-[0_0_8px_#00f3ff]"></span>
-                Fundada el 16-XI-1956 · Cuadro de Fundadores
-              </span>
-            </div>
-
-            <div class="space-y-4 text-white text-base sm:text-lg font-medium leading-relaxed">
-              <p>
-                Se creó la <span class="font-bold border-b-2 border-neonAzulOscuro/70 pb-0.5 transition-colors duration-300 group-hover:border-neonCeleste">primera Junta Directiva</span>, en la que sus componentes estipularon aportar una cantidad de dinero periódica para la posible adquisición de un local donde poder ubicar la sede.
-              </p>
-              <p>
-                Los socios fundadores recaudaban dinero para este fin de distintas formas, una de ellas es la mencionada cuota de socios, otra fue vender botellas de cristal que recogían casa por casa y una última fue ir por las casas pidiendo donativos que se pagarían mensualmente.
-              </p>
-              <p>
-                No siendo suficiente las aportaciones económicas, se dirigieron al <span class="font-bold">Ayuntamiento</span> para solicitar al <span class="font-bold">Alcalde</span> colaboración para conseguir el local, asimismo hicieron con el <span class="font-bold">Gobernador Civil</span>.
-              </p>
-            </div>
-
-            <!-- Galería de fotografías históricas del Bloque 2 -->
-            <div class="pt-3 grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Foto 3: Socios Fundadores y Primera Junta Directiva -->
-              <figure class="bg-black/80 rounded-2xl p-3.5 border border-neonAzulOscuro/50 transition-all duration-300 group-hover:border-neonCeleste/75 flex flex-col gap-3">
-                <div
-                  onclick="abrirLightbox(this.querySelector('img'))"
-                  onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); abrirLightbox(this.querySelector('img')); }"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Ampliar fotografía Socios Fundadores y Primera Junta Directiva"
-                  class="relative w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800 cursor-zoom-in flex items-center justify-center"
-                >
-                  <img
-                    src="socios-fundadores.png"
-                    data-titulo="Socios Fundadores y Primera Junta Directiva (1956)"
-                    alt="Socios Fundadores y Primera Junta Directiva"
-                    class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-                <figcaption class="text-xs sm:text-sm font-bold text-white/95 text-center">
-                  Socios Fundadores y Primera Junta Directiva
-                </figcaption>
-              </figure>
-
-              <!-- Foto 4: Cuadro de Fundadores 16-XI-1956 -->
-              <figure class="bg-black/80 rounded-2xl p-3.5 border border-neonAzulOscuro/50 transition-all duration-300 group-hover:border-neonCeleste/75 flex flex-col gap-3">
-                <div
-                  onclick="abrirLightbox(this.querySelector('img'))"
-                  onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); abrirLightbox(this.querySelector('img')); }"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Ampliar fotografía Cuadro de Fundadores 16-XI-1956"
-                  class="relative w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800 cursor-zoom-in flex items-center justify-center"
-                >
-                  <img
-                    src="cuadro-fundadores.png"
-                    data-titulo="Cuadro de Fundadores — Fundada 16-XI-1956"
-                    alt="Cuadro de Fundadores 16-XI-1956"
-                    class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-                <figcaption class="text-xs sm:text-sm font-bold text-white/95 text-center">
-                  Cuadro de Fundadores (16-XI-1956)
-                </figcaption>
-              </figure>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           CUADRO 2: DOCUMENTO VISUAL DE ARCHIVO AMPLIABLE (1956 - 1958)
-           ===================================================================== -->
-      <section 
-        tabindex="0"
-        aria-label="Documento original de archivo 1956 - 1958"
-        class="group w-full bg-grisOscuro rounded-3xl p-6 sm:p-10 md:p-12 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:border-neonCeleste hover:shadow-[0_0_40px_rgba(0,243,255,0.55),inset_0_0_22px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_40px_rgba(0,243,255,0.55),inset_0_0_22px_rgba(0,243,255,0.16)] flex flex-col items-center gap-6"
-      >
-        <div class="w-full max-w-2xl flex flex-col items-center gap-4">
+        <!-- Bloque de Texto Institucional Completo en Blanco Puro -->
+        <div class="w-full text-left space-y-5">
           
-          <!-- Marco interactivo de la imagen histórica -->
-          <div 
-            onclick="abrirLightbox(this.querySelector('img'))"
-            onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); abrirLightbox(this.querySelector('img')); }"
-            role="button"
-            tabindex="0"
-            aria-label="Ampliar documento original de archivo 1956 - 1958"
-            class="relative w-full rounded-2xl overflow-hidden cursor-zoom-in bg-zinc-950 border-2 border-neonAzulOscuro/50 shadow-[0_0_16px_rgba(10,77,255,0.25)] transition-all duration-300 group-hover:border-neonCeleste group-hover:shadow-[0_0_24px_rgba(0,243,255,0.55)] flex items-center justify-center"
-          >
-            <img 
-              id="img-cartel"
-              src="NuevoDocumento-2019-04-24-21.48.09_1-1-818x1024.png" 
-              data-titulo="Documento cartel histórico completo (1956 - 1958)"
-              alt="Cartel histórico original SFSM periodo 1956 - 1958" 
-              class="w-full h-auto block object-contain transition-transform duration-500 hover:scale-[1.015]"
-            />
+          <h2 class="text-center text-2xl sm:text-3xl font-black uppercase tracking-wider text-white/95 [-webkit-text-stroke:1px_#1e293b] [paint-order:stroke_fill] pb-2 transition-all duration-300 group-hover:text-white group-hover:[-webkit-text-stroke:1px_#0a4dff] group-hover:[text-shadow:0_0_12px_rgba(10,77,255,0.9),0_0_24px_rgba(10,77,255,0.85)]">
+            CONOCER NUESTRA ASOCIACIÓN
+          </h2>
+
+          <p class="text-white text-base sm:text-lg font-medium leading-relaxed">
+            La <span class="font-bold text-white border-b-2 border-neonAzulOscuro/70 pb-0.5 transition-colors duration-300 group-hover:border-neonCeleste">Sociedad Federada de Personas Sordas de Málaga</span> es la organización que atiende, representa y defiende los intereses de las personas sordas en general en Málaga y provincia.
+          </p>
+
+          <p class="text-white text-base sm:text-lg font-medium leading-relaxed">
+            La Asociación Sociedad Federada de Personas Sordas de Málaga en adelante <span class="font-extrabold text-white">SFSM</span>, es una Organización No Gubernamental de nacionalidad española, de carácter social, sin ánimo de lucro, que fue fundada el <span class="font-bold text-white border-b-2 border-neonAzulOscuro/70 pb-0.5 transition-colors duration-300 group-hover:border-neonCeleste">16 de noviembre de 1956</span>, gozando de la declaración de <span class="font-bold text-white border-b-2 border-neonAzulOscuro/70 pb-0.5 transition-colors duration-300 group-hover:border-neonCeleste">Entidad de Utilidad Pública</span> por Orden del Ministerio del Interior de <span class="font-bold text-white">27 de enero de 1995</span>.
+          </p>
+
+          <p class="text-white text-base sm:text-lg font-medium leading-relaxed">
+            Tiene plena autonomía y personalidad jurídica propia. Asume la representación y defensa de las personas sordas, afiliadas o no.
+          </p>
+
+          <p class="text-white text-base sm:text-lg font-medium leading-relaxed">
+            Asimismo, atenderá las necesidades de accesibilidad a la información y a la comunicación de las personas sordas y sordociegas. Se rige por los Estatutos adaptados según la <span class="font-bold text-white border-b-2 border-neonAzulOscuro/70 pb-0.5 transition-colors duration-300 group-hover:border-neonCeleste">Ley Orgánica 1/2002 de 22 de marzo</span>.
+          </p>
+
+          <!-- Separador y bloque de Objetivos de la SFSM -->
+          <div class="pt-4 border-t border-zinc-800/90 space-y-5">
+            
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight border-l-4 border-neonCeleste pl-4 py-1 [text-shadow:0_0_12px_rgba(10,77,255,0.65)] transition-all duration-300 group-hover:[text-shadow:0_0_14px_rgba(0,243,255,0.65)]">
+              Los objetivos de la SFSM se basan principalmente en:
+            </h3>
+
+            <ul class="space-y-4 text-white text-base sm:text-lg font-medium leading-relaxed">
+              <li class="flex items-start gap-3.5">
+                <span class="mt-2.5 shrink-0 w-2.5 h-2.5 rounded-full bg-neonCeleste shadow-[0_0_10px_#00f3ff,0_0_18px_#0a4dff]"></span>
+                <span>Mejorar la calidad de vida de las personas sordas y sus familias.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-2.5 shrink-0 w-2.5 h-2.5 rounded-full bg-neonCeleste shadow-[0_0_10px_#00f3ff,0_0_18px_#0a4dff]"></span>
+                <span>Trabajar para la plena igualdad y participación social de las personas sordas.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-2.5 shrink-0 w-2.5 h-2.5 rounded-full bg-neonCeleste shadow-[0_0_10px_#00f3ff,0_0_18px_#0a4dff]"></span>
+                <span>Impulsar y promover el acceso de las personas sordas al sistema educativo, formación y empleo.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-2.5 shrink-0 w-2.5 h-2.5 rounded-full bg-neonCeleste shadow-[0_0_10px_#00f3ff,0_0_18px_#0a4dff]"></span>
+                <span>Asumir la representación y defensa de los intereses de las personas sordas y sus familias en el ámbito provincial, con independencia de las diversas situaciones individuales que presenten.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-2.5 shrink-0 w-2.5 h-2.5 rounded-full bg-neonCeleste shadow-[0_0_10px_#00f3ff,0_0_18px_#0a4dff]"></span>
+                <span>Conseguir el reconocimiento legal y social adecuado para la Lengua de Signos Española, dar continuidad a la figura del Especialista en Lengua de Signos Española y a los servicios de Intérpretes de Lengua de Signos existentes.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-2.5 shrink-0 w-2.5 h-2.5 rounded-full bg-neonCeleste shadow-[0_0_10px_#00f3ff,0_0_18px_#0a4dff]"></span>
+                <span>Fomentar y dinamizar las actividades culturales, deportivas, recreativas dentro del movimiento asociativo, así como el prestigio y la consideración socio-profesional de las personas sordas.</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="mt-2.5 shrink-0 w-2.5 h-2.5 rounded-full bg-neonCeleste shadow-[0_0_10px_#00f3ff,0_0_18px_#0a4dff]"></span>
+                <span>Sensibilizar a la sociedad sobre las necesidades y demandas de las personas sordas, eliminando las barreras de comunicación y fomentando así su autonomía e independencia.</span>
+              </li>
+            </ul>
+
           </div>
 
-          <!-- Botón para ampliar el documento -->
-          <button 
-            type="button"
-            onclick="abrirLightbox(document.getElementById('img-cartel'))"
-            class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-black/80 border border-bordeApagado text-xs sm:text-sm font-bold tracking-wider uppercase text-white/90 transition-all duration-300 hover:border-neonCeleste hover:text-white hover:shadow-[0_0_16px_rgba(0,243,255,0.55)] focus:outline-none focus:border-neonCeleste"
-          >
-            <svg class="w-4 h-4 text-neonCeleste" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
-            </svg>
-            <span>Pulsa para ampliar documento original (1956 - 1958)</span>
-          </button>
-
         </div>
-      </section>
 
-    </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FILA DE 3 MINI CUADROS CLICABLES CON ICONOS LINE-ART NEÓN:
+         1. Historia nuestra entidad (historia.html)
+         2. Junta directiva (junta-directiva.html)
+         3. Premios de nuestra entidad (premios.html)
+         ===================================================================== -->
+    <nav 
+      aria-label="Secciones de la asociación"
+      class="w-full mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6"
+    >
+      <!-- Mini Cuadro 1: Historia nuestra entidad -->
+      <a 
+        href="historia.html"
+        class="group flex flex-col items-center justify-center text-center bg-grisOscuro rounded-3xl py-10 px-6 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-neonCeleste hover:shadow-[0_0_35px_rgba(0,243,255,0.55),inset_0_0_18px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_35px_rgba(0,243,255,0.55)]"
+      >
+        <!-- Icono line-art: Pergamino histórico -->
+        <svg 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="1.8" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          aria-hidden="true"
+          class="w-14 h-14 mb-4 text-white/90 [filter:drop-shadow(0_0_6px_rgba(10,77,255,0.75))] transition-all duration-300 group-hover:scale-110 group-hover:text-neonCeleste group-hover:[filter:drop-shadow(0_0_12px_rgba(0,243,255,0.95))_drop-shadow(0_0_22px_rgba(10,77,255,0.85))]"
+        >
+          <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4" />
+          <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+          <path d="M15 8h-5" />
+          <path d="M15 12h-5" />
+        </svg>
+
+        <span class="text-lg sm:text-xl font-black tracking-wider uppercase leading-snug text-white/90 [-webkit-text-stroke:1.2px_#1e293b] [paint-order:stroke_fill] [text-shadow:none] transition-all duration-300 group-hover:text-white group-hover:[-webkit-text-stroke:1.2px_#0a4dff] group-hover:[text-shadow:0_0_10px_rgba(10,77,255,0.95),0_0_24px_rgba(10,77,255,0.85)]">
+          HISTORIA NUESTRA ENTIDAD
+        </span>
+      </a>
+
+      <!-- Mini Cuadro 2: Junta directiva -->
+      <a 
+        href="junta-directiva.html"
+        class="group flex flex-col items-center justify-center text-center bg-grisOscuro rounded-3xl py-10 px-6 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-neonCeleste hover:shadow-[0_0_35px_rgba(0,243,255,0.55),inset_0_0_18px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_35px_rgba(0,243,255,0.55)]"
+      >
+        <!-- Icono line-art: Grupo directivo / Organigrama -->
+        <svg 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="1.8" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          aria-hidden="true"
+          class="w-14 h-14 mb-4 text-white/90 [filter:drop-shadow(0_0_6px_rgba(10,77,255,0.75))] transition-all duration-300 group-hover:scale-110 group-hover:text-neonCeleste group-hover:[filter:drop-shadow(0_0_12px_rgba(0,243,255,0.95))_drop-shadow(0_0_22px_rgba(10,77,255,0.85))]"
+        >
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+
+        <span class="text-lg sm:text-xl font-black tracking-wider uppercase leading-snug text-white/90 [-webkit-text-stroke:1.2px_#1e293b] [paint-order:stroke_fill] [text-shadow:none] transition-all duration-300 group-hover:text-white group-hover:[-webkit-text-stroke:1.2px_#0a4dff] group-hover:[text-shadow:0_0_10px_rgba(10,77,255,0.95),0_0_24px_rgba(10,77,255,0.85)]">
+          JUNTA DIRECTIVA
+        </span>
+      </a>
+
+      <!-- Mini Cuadro 3: Premios de nuestra entidad -->
+      <a 
+        href="premios.html"
+        class="group flex flex-col items-center justify-center text-center bg-grisOscuro rounded-3xl py-10 px-6 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-neonCeleste hover:shadow-[0_0_35px_rgba(0,243,255,0.55),inset_0_0_18px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_35px_rgba(0,243,255,0.55)]"
+      >
+        <!-- Icono line-art: Trofeo de honor -->
+        <svg 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="1.8" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          aria-hidden="true"
+          class="w-14 h-14 mb-4 text-white/90 [filter:drop-shadow(0_0_6px_rgba(10,77,255,0.75))] transition-all duration-300 group-hover:scale-110 group-hover:text-neonCeleste group-hover:[filter:drop-shadow(0_0_12px_rgba(0,243,255,0.95))_drop-shadow(0_0_22px_rgba(10,77,255,0.85))]"
+        >
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" />
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+
+        <span class="text-lg sm:text-xl font-black tracking-wider uppercase leading-snug text-white/90 [-webkit-text-stroke:1.2px_#1e293b] [paint-order:stroke_fill] [text-shadow:none] transition-all duration-300 group-hover:text-white group-hover:[-webkit-text-stroke:1.2px_#0a4dff] group-hover:[text-shadow:0_0_10px_rgba(10,77,255,0.95),0_0_24px_rgba(10,77,255,0.85)]">
+          PREMIOS DE NUESTRA ENTIDAD
+        </span>
+      </a>
+    </nav>
 
   </main>
 
-  <!-- =====================================================================
-       MODAL LIGHTBOX PARA VER CUALQUIER FOTOGRAFÍA A PANTALLA COMPLETA
-       ===================================================================== -->
-  <div 
-    id="lightbox-modal"
-    onclick="cerrarLightbox(event)"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Vista ampliada de fotografía histórica"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 backdrop-blur-sm p-4 sm:p-8"
-  >
-    <div class="relative max-w-4xl w-full max-h-[92vh] flex flex-col items-center justify-center">
-      <!-- Cabecera del modal con título y botón cerrar -->
-      <div class="w-full flex items-center justify-between gap-4 mb-3">
-        <p id="lightbox-titulo" class="text-sm sm:text-base font-extrabold text-white tracking-wide truncate"></p>
-        <button 
-          type="button"
-          onclick="cerrarLightbox()"
-          aria-label="Cerrar vista ampliada"
-          class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-grisOscuro border-2 border-neonCeleste text-white font-extrabold text-sm uppercase tracking-wider shadow-[0_0_18px_rgba(0,243,255,0.65)] transition-transform duration-200 hover:scale-105 focus:outline-none"
-        >
-          <span>Cerrar</span>
-          <span class="text-neonCeleste text-base">✕</span>
-        </button>
-      </div>
-
-      <!-- Imagen ampliada -->
-      <div class="w-full overflow-auto rounded-2xl border-2 border-neonCeleste shadow-[0_0_35px_rgba(0,243,255,0.6)] bg-black flex justify-center">
-        <img 
-          id="lightbox-img"
-          src="" 
-          alt="Fotografía histórica ampliada" 
-          class="max-h-[80vh] w-auto object-contain"
-        />
-      </div>
-    </div>
-  </div>
-
-  <!-- Script del modal lightbox -->
+  <!-- Script de navegación de regreso al menú principal -->
   <script>
     /**
-     * Abre el modal lightbox mostrando la fotografía seleccionada a pantalla completa
+     * Redirige al menú principal (index.html o panel_neon.html según exista)
      */
-    function abrirLightbox(img) {
-      const modal = document.getElementById('lightbox-modal');
-      const modalImg = document.getElementById('lightbox-img');
-      const modalTitulo = document.getElementById('lightbox-titulo');
-      if (!img || !modal || !modalImg) return;
-
-      modalImg.src = img.src;
-      if (modalTitulo) {
-        modalTitulo.textContent = img.dataset.titulo || img.alt || '';
+    function volverAlInicio(event) {
+      if (window.location.protocol === 'file:') {
+        return;
       }
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+      event.preventDefault();
+      fetch('index.html', { method: 'HEAD' })
+        .then((res) => {
+          window.location.href = res.ok ? 'index.html' : 'panel_neon.html';
+        })
+        .catch(() => {
+          window.location.href = 'panel_neon.html';
+        });
     }
-
-    /**
-     * Cierra el modal lightbox al pulsar el botón cerrar, fuera de la imagen o Escape
-     */
-    function cerrarLightbox(event) {
-      const modal = document.getElementById('lightbox-modal');
-      if (!modal) return;
-      if (!event || event.target === modal || event.currentTarget.tagName === 'BUTTON') {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        cerrarLightbox();
-      }
-    });
   </script>
 
 </body>
