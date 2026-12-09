@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sociedad Federada de Personas Sordas de Málaga - SFSM</title>
+  <!-- Carga de fuente Inter desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Carga de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            neonCeleste: '#00f3ff',
+            neonAzulOscuro: '#0a4dff',
+            grisOscuro: '#18181b',
+            bordeApagado: '#27272a',
+          },
+          keyframes: {
+            logoEntrada: {
+              '0%': { opacity: '0', transform: 'scale(0.8) translateY(-8px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            },
+            logoFlotar: {
+              '0%, 100%': { transform: 'translateY(0px)', filter: 'drop-shadow(0 0 8px rgba(0, 243, 255, 0.35))' },
+              '50%': { transform: 'translateY(-4px)', filter: 'drop-shadow(0 0 16px rgba(0, 243, 255, 0.7))' },
+            },
+            deslizarIzquierda: {
+              '0%': { opacity: '0', transform: 'translateX(-36px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            }
+          },
+          animation: {
+            'logo-animado': 'logoEntrada 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards, logoFlotar 4s ease-in-out 0.7s infinite',
+            'texto-izquierda': 'deslizarIzquierda 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-black min-h-screen font-sans antialiased flex flex-col justify-center p-6 sm:p-10 text-white">
+
+  <!-- Contenedor principal centrado con ancho máximo controlado -->
+  <main class="w-full max-w-4xl mx-auto">
+
+    <!-- =====================================================================
+         ENCABEZADO SUPERIOR IZQUIERDO: ESCUDO ORIGINAL sfsm.png + NOMBRE ENTIDAD
+         ===================================================================== -->
+    <header class="w-full flex flex-row items-center justify-start gap-4 sm:gap-6 mb-8 sm:mb-10">
+      
+      <!-- Contenedor del Escudo Oficial original sfsm.png animado -->
+      <div class="relative shrink-0 w-24 h-28 sm:w-28 sm:h-32 flex items-center justify-center animate-logo-animado">
+        <img 
+          src="sfsm.png" 
+          alt="Escudo Oficial Sociedad Federada de Personas Sordas de Málaga" 
+          class="w-full h-full object-contain select-none"
+        />
+      </div>
+
+      <!-- Texto institucional en blanco puro que entra deslizándose desde la izquierda -->
+      <div class="overflow-hidden py-1">
+        <h1 class="text-white text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-snug animate-texto-izquierda">
+          Sociedad Federada de Personas Sordas de Málaga
+        </h1>
+      </div>
+
+    </header>
+
+    <!-- =====================================================================
+         CUADRÍCULA 2x2 EQUILIBRADA CON LOS 4 CUADROS CLICABLES
+         Orden: 1. Conocer nuestra asociación | 2. Redes | 3. Actividades | 4. Alta Socio
+         ===================================================================== -->
+    <nav aria-label="Menú principal de la SFSM" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+
+      <!-- ===================================================================
+           CUADRO 1: CONOCER NUESTRA ASOCIACIÓN -> Enlaza a asociacion.html
+           =================================================================== -->
+      <a 
+        href="asociacion.html"
+        class="group flex flex-col items-center justify-center text-center bg-grisOscuro rounded-3xl py-16 px-6 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-neonCeleste hover:shadow-[0_0_35px_rgba(0,243,255,0.55),inset_0_0_18px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_35px_rgba(0,243,255,0.55)]"
+      >
+        <!-- Icono SVG Comunidad/Grupo blanco: neón azul oscuro apagado en reposo, encendido al pasar el ratón -->
+        <svg 
+          class="w-16 h-16 mb-5 text-white/85 [filter:drop-shadow(0_0_1px_#1e293b)] transition-all duration-300 group-hover:scale-110 group-hover:text-white group-hover:[filter:drop-shadow(0_0_2px_#0a4dff)_drop-shadow(0_0_12px_rgba(10,77,255,1))]" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="2.2" 
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+
+        <!-- Título blanco: contorno neón azul oscuro apagado en reposo, encendido al pasar el ratón -->
+        <span class="text-2xl sm:text-3xl font-black tracking-wider uppercase leading-tight text-white/90 [-webkit-text-stroke:1.5px_#1e293b] [paint-order:stroke_fill] [text-shadow:none] transition-all duration-300 group-hover:text-white group-hover:[-webkit-text-stroke:1.5px_#0a4dff] group-hover:[text-shadow:0_0_10px_rgba(10,77,255,0.95),0_0_24px_rgba(10,77,255,0.85)]">
+          CONOCER NUESTRA ASOCIACIÓN
+        </span>
+      </a>
+
+      <!-- ===================================================================
+           CUADRO 2: REDES SOCIALES -> Enlaza directamente a redes.html
+           =================================================================== -->
+      <a 
+        href="redes.html"
+        class="group flex flex-col items-center justify-center text-center bg-grisOscuro rounded-3xl py-16 px-6 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-neonCeleste hover:shadow-[0_0_35px_rgba(0,243,255,0.55),inset_0_0_18px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_35px_rgba(0,243,255,0.55)]"
+      >
+        <!-- Icono SVG Compartir/Redes blanco: neón azul oscuro apagado en reposo, encendido al pasar el ratón -->
+        <svg 
+          class="w-16 h-16 mb-5 text-white/85 [filter:drop-shadow(0_0_1px_#1e293b)] transition-all duration-300 group-hover:scale-110 group-hover:text-white group-hover:[filter:drop-shadow(0_0_2px_#0a4dff)_drop-shadow(0_0_12px_rgba(10,77,255,1))]" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="2.2" 
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+
+        <!-- Título blanco: contorno neón azul oscuro apagado en reposo, encendido al pasar el ratón -->
+        <span class="text-2xl sm:text-3xl font-black tracking-wider uppercase text-white/90 [-webkit-text-stroke:1.5px_#1e293b] [paint-order:stroke_fill] [text-shadow:none] transition-all duration-300 group-hover:text-white group-hover:[-webkit-text-stroke:1.5px_#0a4dff] group-hover:[text-shadow:0_0_10px_rgba(10,77,255,0.95),0_0_24px_rgba(10,77,255,0.85)]">
+          REDES SOCIALES
+        </span>
+      </a>
+
+      <!-- ===================================================================
+           CUADRO 3: ACTIVIDADES -> Enlaza directamente a actividades.html
+           =================================================================== -->
+      <a 
+        href="actividades.html"
+        class="group flex flex-col items-center justify-center text-center bg-grisOscuro rounded-3xl py-16 px-6 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-neonCeleste hover:shadow-[0_0_35px_rgba(0,243,255,0.55),inset_0_0_18px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_35px_rgba(0,243,255,0.55)]"
+      >
+        <!-- Icono SVG Calendario/Evento blanco: neón azul oscuro apagado en reposo, encendido al pasar el ratón -->
+        <svg 
+          class="w-16 h-16 mb-5 text-white/85 [filter:drop-shadow(0_0_1px_#1e293b)] transition-all duration-300 group-hover:scale-110 group-hover:text-white group-hover:[filter:drop-shadow(0_0_2px_#0a4dff)_drop-shadow(0_0_12px_rgba(10,77,255,1))]" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="2.2" 
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+
+        <!-- Título blanco: contorno neón azul oscuro apagado en reposo, encendido al pasar el ratón -->
+        <span class="text-2xl sm:text-3xl font-black tracking-wider uppercase text-white/90 [-webkit-text-stroke:1.5px_#1e293b] [paint-order:stroke_fill] [text-shadow:none] transition-all duration-300 group-hover:text-white group-hover:[-webkit-text-stroke:1.5px_#0a4dff] group-hover:[text-shadow:0_0_10px_rgba(10,77,255,0.95),0_0_24px_rgba(10,77,255,0.85)]">
+          ACTIVIDADES
+        </span>
+      </a>
+
+      <!-- ===================================================================
+           CUADRO 4: ALTA SOCIO -> Enlaza directamente a alta-socio.html
+           =================================================================== -->
+      <a 
+        href="alta-socio.html"
+        class="group flex flex-col items-center justify-center text-center bg-grisOscuro rounded-3xl py-16 px-6 border-2 border-bordeApagado shadow-none transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-neonCeleste hover:shadow-[0_0_35px_rgba(0,243,255,0.55),inset_0_0_18px_rgba(0,243,255,0.16)] focus:outline-none focus:border-neonCeleste focus:shadow-[0_0_35px_rgba(0,243,255,0.55)]"
+      >
+        <!-- Icono SVG Usuario con signo más blanco: neón azul oscuro apagado en reposo, encendido al pasar el ratón -->
+        <svg 
+          class="w-16 h-16 mb-5 text-white/85 [filter:drop-shadow(0_0_1px_#1e293b)] transition-all duration-300 group-hover:scale-110 group-hover:text-white group-hover:[filter:drop-shadow(0_0_2px_#0a4dff)_drop-shadow(0_0_12px_rgba(10,77,255,1))]" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="2.2" 
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+        </svg>
+
+        <!-- Título blanco: contorno neón azul oscuro apagado en reposo, encendido al pasar el ratón -->
+        <span class="text-2xl sm:text-3xl font-black tracking-wider uppercase text-white/90 [-webkit-text-stroke:1.5px_#1e293b] [paint-order:stroke_fill] [text-shadow:none] transition-all duration-300 group-hover:text-white group-hover:[-webkit-text-stroke:1.5px_#0a4dff] group-hover:[text-shadow:0_0_10px_rgba(10,77,255,0.95),0_0_24px_rgba(10,77,255,0.85)]">
+          ALTA SOCIO
+        </span>
+      </a>
+
+    </nav>
+  </main>
+
+</body>
+</html>
